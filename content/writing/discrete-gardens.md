@@ -14,9 +14,9 @@ art_garden: garden-tomato-red
 
 this past semester i had the pleasure of learning and getting back to math, an area of study that i have never been particularly fond of nor have been particularly good at. i have trouble keeping count of anything, remembering formulas, and/or doing mental maths most days.
 
-the topic of today is discrete structures. they're math problems that act discretely and with discernment! (someone made this joke and i thought it was funny...). discrete structures
+the topic of today is discrete structures. they're math problems that act discretely and with discernment! (someone made this joke and i thought it was funny...). for those who might not know, discrete structures are the mathematical objects used to represent and reason about countable, separate things, such as bits, program steps, networks, and statements. many foundational structures of various differnt programming languages are rooted in discrete mathematics.
 
-for our final project, we were given a creative assignment to demonstrate something we learned this semester which brings me to......
+for our final project, the course was given a creative assignment to demonstrate something we learned this semester which brings me to......
 
 ## discrete gardens!
 
@@ -31,16 +31,16 @@ give it a try here! disclaimer some initial understanding of these concepts are 
 
 ## topics we covered during the semester
 
-1. number representation - translating the same number in binary, octal, hexadecimal, etc. how computers count their numbers.
+1. number representation - translating the same number in binary, octal, hexadecimal, etc. aka how computers count their numbers.
 2. statement representation - turning sentences into true/false logic with and, or not, and truth tables
-3. collection representation
-4. intro to proofs - showing how a statement is always true
-5. set cardinality - counting sets and what are in them
-6. combinatorics - how to arrange or pick things
-7. probability - putting a number on a likelihood
-8. sequences, series, induction, and recurrences - patterns building upon itself
-9. graphs - dots and lines that map connections
+3. collection representation - sets and combining them in unions, intersections, and friends.
+4. intro to proofs - showing how a statement is always true.
+5. set cardinality - counting various sets and what are in them.
+6. combinatorics - how to arrange or pick things in an order or not.
+7. probability - putting a number on a likelihood.
+8. sequences, series, induction, and recurrences - patterns building upon itself.
+9. graphs - dots and lines that map connections (thinking of how nav apps find the shortest route).
 
-> thank you prof alan jamieson for making math engaging by choosing the right tools to enable better learning. zybooks is actually kind of the goat.
+> thank you prof alan jamieson for making math engaging by choosing the right tools to enable better learning. short videos and zybooks is actually kind of the goat.
 
-while i can't say i've fallen in love with math, i will wholeheartedly admit that the concepts i've learned in this course have helped build additional understanding of computer systems and how to make statements in code (not that we're coding much anymore) or at the very least prompt engineer with clearer direction and intention (make no mistakes claude).
+while i'm sorry to say i haven't fallen in love with math, i will wholeheartedly admit that the concepts i've learned in this course have helped build additional understanding of computer systems, a shift in how i've framed math, and how to make statements in code (not that we're coding much anymore) or at the very least prompt engineer with clearer direction and intention (make no mistakes claude).
