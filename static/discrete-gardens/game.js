@@ -1,8 +1,7 @@
 /* Discrete Gardens
   discrete structures final project
    Stage 1 number representation (binary, hex, two's complement).
-   Stage 2 logic gates: the checker tries every row of the truth table,
-   so any circuit that is logically equivalent to the target is accepted. */
+   Stage 2 logic gates. */
 (() => {
 'use strict';
 
