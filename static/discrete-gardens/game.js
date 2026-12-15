@@ -1,18 +1,19 @@
 /* Discrete Gardens
-  discrete structures final project
-   Stage 1 number representation (binary, hex, two's complement).
-   Stage 2 logic gates. */
+   CS 5002 Discrete Structures final project, Adele Ka (adeleka.ca)
+   Stage 1 teaches number representation (binary, hex, two's complement).
+   Stage 2 teaches logic gates: the checker tries every row of the truth table,
+   so any circuit that is logically equivalent to the target is accepted. */
 (() => {
 'use strict';
 
 const app = document.getElementById('app');
 const STORE = 'discrete-gardens-v1';
 
-/* ---------- progress kept in this browser only ---------- */
+/* ---------- progress (kept in this browser only) ---------- */
 let solved = {};
 let fresh = null; /* the puzzle just solved: its flower grows when the map opens */
 try { solved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { solved = {}; }
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(solved)); } catch (e) { /* storage off: progress onlu lasts this visit */ } };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(solved)); } catch (e) { /* storage off: progress lasts this visit */ } };
 
 /* ---------- logic gates ---------- */
 const GATES = {
@@ -31,10 +32,10 @@ const PUZZLES = [
     brief: 'The seed packet is labelled in binary. Plant exactly that many seeds.',
     packet: { name: 'DAHLIA SEEDS', label: '1101₂', color: '#E88AA8' },
     digits: [['1', 8], ['1', 4], ['0', 2], ['1', 1]], answer: 13,
-    hint: 'Each box shows a binary digit, with its place value underneath. Add the place values together under every 1.',
+    hint: 'Each box shows a binary digit, with its place value underneath. Add the place values under every 1.',
     success: '13 sprouts! Each 1 bit adds its place value.' },
   { id: '1-2', stage: 1, n: 2, type: 'number', title: 'Hex packet',
-    brief: 'This packet is labelled in base 16. In hex, A means 10. How many seeds?',
+    brief: 'This packet is labelled in base 16. In hex, A means 10. How many seeds should you plant?',
     packet: { name: 'ASTER SEEDS', label: '1A₁₆', color: '#9B7BD4' },
     digits: [['1', 16], ['A', 1]], answer: 26,
     hint: 'Multiply each digit by the place value under it: 1 × 16, then A (which is 10) × 1.',
@@ -43,22 +44,22 @@ const PUZZLES = [
     brief: "The soil is 6 units short. Set the 8-bit meter to −6 using two's complement.",
     target: -6,
     hint: 'Write 6 in binary (00000110), flip every bit, then add 1. The leftmost bit is worth −128.',
-    success: 'Nutrients are balanced! −128 + 64 + 32 + 16 + 8 + 2 = −6. The flower perks right up.' },
+    success: 'Balanced! −128 + 64 + 32 + 16 + 8 + 2 = −6. The flower perks right up.' },
   { id: '2-1', stage: 2, n: 1, type: 'circuit', title: 'Dry, not raining',
     brief: 'Water only when the soil is dry AND it is NOT raining.',
     palette: ['AND', 'OR', 'NOT'],
     inputs: [{ id: 'dry', label: 'Dry soil', x: 0, y: 26 }, { id: 'rain', label: 'Raining', x: 0, y: 104 }],
-    slots: [{ id: 's1', in: ['rain'], x: 182, y: 100 }, { id: 's2', in: ['dry', 's1'], x: 322, y: 62 }],
-    out: { label: 'Sprinkler', from: 's2', x: 456, y: 62 }, h: 160,
+    slots: [{ id: 's1', in: ['rain'], x: 176, y: 100 }, { id: 's2', in: ['dry', 's1'], x: 300, y: 62 }],
+    out: { label: 'Sprinkler', from: 's2', x: 420, y: 62 }, h: 160,
     target: (v) => v.dry && !v.rain,
     hint: 'NOT flips one wire. AND is only true when both of its wires are true.',
-    success: 'All 4 rows match. Dry AND NOT raining waters the garden.' },
+    success: 'All 4 rows match. When it is dry AND NOT raining, the sprinklers water the garden.' },
   { id: '2-2', stage: 2, n: 2, type: 'circuit', title: 'One hose, two zones',
     brief: 'The hose reaches one zone at a time. Run it when exactly one zone is dry.',
     palette: ['AND', 'OR', 'XOR', 'NAND', 'NOR', 'XNOR'],
     inputs: [{ id: 'a', label: 'Zone A dry', short: 'Zone A', x: 0, y: 16 }, { id: 'b', label: 'Zone B dry', short: 'Zone B', x: 0, y: 84 }],
     slots: [{ id: 's1', in: ['a', 'b'], x: 242, y: 46 }],
-    out: { label: 'Hose', from: 's1', x: 456, y: 46 }, h: 140,
+    out: { label: 'Hose', from: 's1', x: 420, y: 46 }, h: 140,
     target: (v) => v.a !== v.b,
     hint: 'OR also runs the hose when both zones are dry. Which gate is true for "one or the other, but not both"?',
     success: 'Exactly one: XOR keeps the hose from splitting.' },
@@ -66,11 +67,11 @@ const PUZZLES = [
     brief: 'Cover the seedlings if there is frost, OR if it is windy AND they are NOT in the greenhouse.',
     palette: ['AND', 'OR', 'NOT'],
     inputs: [{ id: 'frost', label: 'Frost', x: 0, y: 10 }, { id: 'wind', label: 'Windy', x: 0, y: 84 }, { id: 'green', label: 'Greenhouse', short: 'Green', x: 0, y: 154 }],
-    slots: [{ id: 's1', in: ['green'], x: 160, y: 150 }, { id: 's2', in: ['wind', 's1'], x: 264, y: 106 }, { id: 's3', in: ['frost', 's2'], x: 368, y: 52 }],
-    out: { label: 'Cover', from: 's3', x: 462, y: 52 }, h: 210,
+    slots: [{ id: 's1', in: ['green'], x: 152, y: 150 }, { id: 's2', in: ['wind', 's1'], x: 248, y: 106 }, { id: 's3', in: ['frost', 's2'], x: 344, y: 52 }],
+    out: { label: 'Cover', from: 's3', x: 440, y: 52 }, h: 210,
     target: (v) => v.frost || (v.wind && !v.green),
     hint: 'Work right to left: the last gate joins "frost" with everything else using OR.',
-    success: 'All 8 rows match. The seedlings stay snug.' },
+    success: 'All 8 rows match. The seedlings are cozy and warm.' },
 ];
 const byId = Object.fromEntries(PUZZLES.map((p) => [p.id, p]));
 const allSolved = () => PUZZLES.every((p) => solved[p.id]);
@@ -180,7 +181,7 @@ const bouquet = () => {
 };
 
 /* ---------- shared pieces ---------- */
-const topBar = (p) => `<div class="bar"><a class="btn small" href="#map">Garden map</a>
+const topBar = (p) => `<div class="bar"><a class="btn small" href="#map">Garden Map</a>
 <p class="where">Stage ${p.stage} · Puzzle ${p.n} of 3</p>
 <button class="btn small" type="button" id="hintBtn" aria-expanded="false" aria-controls="hint">Hint</button></div>`;
 
@@ -188,7 +189,7 @@ const nextHref = (p) => {
   const i = PUZZLES.indexOf(p);
   const nxt = PUZZLES.slice(i + 1).find((q) => !solved[q.id]) || PUZZLES.find((q) => !solved[q.id]);
   if (!nxt) return ['#finish', 'Collect your bouquet'];
-  return [`#p-${nxt.id}`, nxt.stage !== p.stage ? 'Next stage' : 'Next puzzle'];
+  return [`#p${nxt.id}`, nxt.stage !== p.stage ? 'Next stage' : 'Next puzzle'];
 };
 
 const footer = (p) => {
@@ -236,14 +237,14 @@ function viewMap() {
   const stage = (s, name, sub) => `<section class="stage" aria-labelledby="st${s}">
 <p class="eyebrow">STAGE ${s}</p><h2 id="st${s}">${name}</h2><p>${sub}</p>
 <div class="pzs">${PUZZLES.filter((p) => p.stage === s).map((p) =>
-    `<a class="pz ${solved[p.id] ? 'done' : ''}" href="#p-${p.id}" aria-label="Stage ${s} puzzle ${p.n}: ${p.title}${solved[p.id] ? ', solved' : ''}">${p.n}</a>`).join('')}</div></section>`;
+    `<a class="pz ${solved[p.id] ? 'done' : ''}" href="#p${p.id}" aria-label="Stage ${s} puzzle ${p.n}: ${p.title}${solved[p.id] ? ', solved' : ''}">${p.n}</a>`).join('')}</div></section>`;
   app.innerHTML = `<div class="hero"><h1 tabindex="-1">Discrete Gardens</h1>
-<p>Grow the garden with discrete math. Every puzzle you solve makes a flower bloom.</p></div>
-<div class="stages">${stage(1, 'Seed Counter', "Binary, hex and two's complement")}${stage(2, 'Sprinklers', 'Logic gates and truth tables')}</div>
+<p>Grow your garden with discrete math. Every puzzle you solve makes a flower bloom.</p></div>
+<div class="stages">${stage(1, 'Seeding', "Binary, Hex, and Two's Complement")}${stage(2, 'Irrigation and Cover', 'Logic Gates and Truth Tables')}</div>
 ${mapStrip()}
 <div class="mapfoot"><span>${done} of 6 flowers in bloom</span>
 ${allSolved() ? '<a class="btn go" href="#finish">Collect your bouquet</a>' : ''}
-<span><a href="https://adeleka.ca" target="_top">Back to adeleka.ca</a> · <button class="btn small" type="button" id="reset">Reset progress</button></span></div>`;
+<span><a href="https://adeleka.ca" target="_top">Back to adeleka.ca</a> · <button class="btn small" type="button" id="reset">Reset Progress</button></span></div>`;
   document.getElementById('reset').addEventListener('click', () => {
     solved = {};
     save();
@@ -327,7 +328,7 @@ function viewCircuit(p) {
     Object.fromEntries(names.map((n, k) => [n, !!((r >> (names.length - 1 - k)) & 1)])));
   let sel = rows.length - 1;
   let miss = -1;
-  const IW = 132, IH = 40, SW = 72, SH = 48, OW = 70;
+  const IW = 132, IH = 40, SW = 72, SH = 48, OW = 120;
   const slotById = Object.fromEntries(p.slots.map((s) => [s.id, s]));
   const inById = Object.fromEntries(p.inputs.map((s) => [s.id, s]));
 
@@ -371,7 +372,7 @@ ${SCENES[p.id]()}</div></div>${footer(p)}`;
     };
     p.slots.forEach((s) => s.in.forEach((k, j) => wire(k, s.x, s.y + (SH * (j + 1)) / (s.in.length + 1))));
     wire(p.out.from, p.out.x, p.out.y + SH / 2);
-    circ.innerHTML = `<svg width="532" height="${p.h}" aria-hidden="true">${wires}</svg>
+    circ.innerHTML = `<svg width="560" height="${p.h}" aria-hidden="true">${wires}</svg>
 ${p.inputs.map((i) => `<div class="node in" style="left:${i.x}px;top:${i.y}px;width:${IW}px;height:${IH}px">${i.label}<i>${bit(v[i.id])}</i></div>`).join('')}
 ${p.slots.map((s) => `<button type="button" class="node slot ${placed[s.id] ? 'filled' : ''}" data-s="${s.id}" style="left:${s.x}px;top:${s.y}px;width:${SW}px;height:${SH}px"
  aria-label="${placed[s.id] ? `${placed[s.id]} gate, pick to clear` : `Empty slot with ${s.in.length} input${s.in.length > 1 ? 's' : ''}`}">${placed[s.id] || '?'}</button>`).join('')}
@@ -444,7 +445,7 @@ function viewFinish() {
 <h1 tabindex="-1">Your garden is in full bloom!</h1>
 <p>What a fruitful season. You solved all six puzzles and every bed is thriving.</p>
 <ul><li>Counted seeds in binary and hexadecimal</li><li>Balanced the soil with two's complement</li>
-<li>Wired AND, NOT, XOR and OR gates to run the sprinklers</li><li>Checked every row of every truth table</li></ul>
+<li>Wired AND, NOT, XOR and OR gates to run the irrigation and frost cover</li><li>Checked every row of every truth table</li></ul>
 <p>For all that careful gardening, please accept this bouquet of <strong>dahlias</strong> and <strong>asters</strong>.</p>
 <div class="actions"><a class="btn go" href="#map">Back to the garden</a>
 <button class="btn" type="button" id="again">Play again</button><a class="btn" href="https://adeleka.ca" target="_top">Visit adeleka.ca</a></div></div>
@@ -459,12 +460,15 @@ ${bouquet()}</section>`;
 /* ---------- router ---------- */
 function render() {
   const h = location.hash.slice(1);
-  const p = h.startsWith('p-') ? byId[h.slice(2)] : null;
+  // puzzle addresses look like #p1-2 (stage 1, puzzle 2); older #p-1-2 links still work
+  const m = h.match(/^p-?(\d-\d)$/);
+  const p = m ? byId[m[1]] : null;
+  if (p && h.startsWith('p-')) history.replaceState(null, '', `#p${p.id}`);
   if (p) {
     ({ number: viewNumber, bits: viewBits, circuit: viewCircuit })[p.type](p);
     document.getElementById('redo').addEventListener('click', () => {
       render();
-      feedback('Fresh start. Your plot is cleared, so give it another go.');
+      feedback('Fresh start. Everything is cleared, so give it another go.');
     });
   } else if (h === 'finish') viewFinish();
   else viewMap();
@@ -496,7 +500,7 @@ window.addEventListener('storage', (e) => {
   if (e.key !== STORE) return;
   try { solved = JSON.parse(e.newValue) || {}; } catch (err) { solved = {}; }
   const h = location.hash.slice(1);
-  if (!h.startsWith('p-')) render();
+  if (!/^p-?\d-\d$/.test(h)) render();
 });
 
 window.addEventListener('hashchange', () => { render(); syncLinks(); });

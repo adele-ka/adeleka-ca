@@ -93,14 +93,14 @@ h1[tabindex="-1"]:focus{outline:none}
 .gate{min-height:44px;min-width:60px;padding:0 12px;border-radius:10px;border:2px solid var(--gate);background:var(--gate-bg);font:700 15px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--ink);cursor:grab}
 .gate[aria-pressed=true]{background:var(--gate);color:#fff}
 .circuit-wrap{align-self:stretch;overflow-x:auto}
-.circuit{position:relative;width:532px;margin:0 auto}
+.circuit{position:relative;width:560px;margin:0 auto}
 .circuit svg{position:absolute;inset:0}
 .wire{fill:none;stroke-width:3;stroke:#B8C7B0}
 .wire.on{stroke:var(--water)}.wire.off{stroke:#7D8A7D}.wire.unk{stroke:#C9D3C4;stroke-dasharray:5 5}
 .node{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600;font-size:13px;text-align:center;line-height:1.15}
 .node.in{background:#E3EEDD;padding:0 12px;justify-content:space-between}
 .node.in i,.node.out i{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 5px;border-radius:6px;background:#fff}
-.node.out{background:var(--green);color:#fff}
+.node.out{background:var(--green);color:#fff;font-size:15px;padding:0 12px;justify-content:space-between}
 .node.out i{color:var(--ink)}
 .slot{border:2px dashed #B8C7B0;background:#fff;font:700 15px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--quiet);cursor:pointer}
 .slot.filled{border:2px solid var(--gate);background:var(--gate-bg);color:var(--ink)}
