@@ -14,15 +14,15 @@ art_garden: garden-tomato-red
 
 this past semester i had the pleasure of learning and getting back to math, an area of study that i have never been particularly fond of nor have been particularly good at. i have trouble keeping count of anything, remembering formulas, and/or doing mental maths most days.
 
-the topic of today is discrete structures. they're math problems that act discretely and with discernment! (someone made this joke and i thought it was funny...). for those who might not know, discrete structures are the mathematical objects used to represent and reason about countable, separate things, such as bits, program steps, networks, and statements. many foundational structures of various differnt programming languages are rooted in discrete mathematics.
+the topic of today is discrete structures. they are math problems that act discretely and with discernment! (someone made this joke and i thought it was funny...). discrete structures are the mathematical objects used to represent and reason about countable, separate things, such as bits, program steps, networks, and statements. many foundational structures of various different programming languages are rooted in discrete mathematics.
 
-for our final project, the course was given a creative assignment to demonstrate something we learned this semester which brings me to......
+for the final project, the course was given a creative assignment to demonstrate something students learned this semester which brings me to......
 
 ## discrete gardens!
 
 discrete gardens is a simple game that will allow you to grow your flower garden and help flowers bloom as you answer simple math and logic questions.
 
-i specifically wanted to build something tied to my gardening/farming interest and could be hosted fairly easily on this website. it's quite a simple game that brings together a couple of topics i learned this semester. while i can't cover everything i learned, i've included the topics below the game and a short description of what math be mathing.
+i specifically wanted to build something tied to my gardening/farming interest and could be hosted fairly easily on this website. it's quite a simple game that brings together a couple of topics i learned this semester. while i didn't cover everything i learned in this small game, i've included the topics below the game and a short description of what math be mathing.
 
 give it a try here! disclaimer some initial understanding of these concepts are needed to be successful. 👀
 
