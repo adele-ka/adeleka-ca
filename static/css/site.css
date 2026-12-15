@@ -224,7 +224,7 @@ a:hover>.go,a:hover .go{transform:rotate(45deg) scale(1.08)}
 .crumb:hover{background:color-mix(in srgb,var(--sage) 24%,transparent)}
 .more-head{margin:clamp(48px,7vw,88px) 0 24px;font-size:clamp(30px,4vw,56px);letter-spacing:-.04em}
 
-/* ---------- case study (project template) ---------- */
+/* ---------- project template ---------- */
 .case-title{font-size:clamp(44px,8vw,120px);letter-spacing:-.05em;line-height:.94;max-width:14ch}
 .case-dek{margin-top:24px;max-width:46ch;font-size:clamp(19px,1.8vw,24px);color:var(--muted)}
 .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin:36px 0}
@@ -272,7 +272,7 @@ a:hover>.go,a:hover .go{transform:rotate(45deg) scale(1.08)}
 }
 
 /* =========================================================
-   ADDITIONS FOR THE STATIC SITE (things Webflow used to do for us)
+   additions to the static state
    ========================================================= */
 [hidden]{display:none!important}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:100}
@@ -381,3 +381,8 @@ a:hover>.go,a:hover .go{transform:rotate(45deg) scale(1.08)}
 @media(max-width:700px){.cvp{display:none}}
 /* phones: a smaller logo in the menu bar */
 @media(max-width:700px){.logo-img{width:32px;height:25px}.brand{padding:6px 10px 6px 10px;margin-left:-10px}}
+/* a small app or game shown inside a post (for example discrete gardens) */
+.embed{margin:32px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#F4F7F1}
+.embed iframe{display:block;width:100%;height:820px;border:0}
+.embed-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-20px 0 32px;font-size:15px;color:var(--muted)}
+@media(max-width:700px){.embed iframe{height:900px}}

@@ -1,0 +1,160 @@
+/* Discrete Gardens — styles
+   Palette: garden green on a pale leaf ground, terracotta for gates, pink dahlias, purple asters. */
+:root{
+  --bg:#F4F7F1; --card:#FFFFFF; --line:#D5DECF; --ink:#1F2A1F; --quiet:#4A574A;
+  --green:#2F6B3A; --green-dark:#1F4A27; --leaf:#5E9E5A; --stem:#3E7B45; --grass:#6FA15F;
+  --soil:#8B5E3C; --soil-dry:#C49A6C; --gate:#C9731F; --gate-bg:#FDF1E4;
+  --water:#5BA8E0; --bad:#A3361A; --bad-bg:#FCE9E2; --sun:#F5C344;
+  --dahlia:#E88AA8; --aster:#9B7BD4; --marigold:#F0A04B;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
+button,input{font:inherit}
+a{color:var(--green)}a:hover{color:var(--green-dark)}
+h1,h2,h3{letter-spacing:-0.035em;font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;margin:0;line-height:1.1}
+.app{max-width:960px;margin:0 auto;padding:24px 20px 32px}
+.noscript{text-align:center;padding:40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#E3EEDD;color:var(--green-dark)}
+.btn.go{background:var(--green);color:#fff}.btn.go:hover{background:var(--green-dark);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.bar .where{margin:0;font-size:14px;font-weight:600;color:var(--quiet);text-align:center}
+
+/* map */
+.hero{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-0.045em;color:var(--green)}
+.hero p{margin:0;color:var(--quiet)}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.stage .eyebrow{margin:0;font-size:13px;font-weight:600;color:var(--quiet)}
+.stage h2{font-size:26px}
+.stage p{margin:0;font-size:14px;color:var(--quiet)}
+.pzs{display:flex;gap:12px;flex-wrap:wrap}
+.pz{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--ink);font:700 18px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;text-decoration:none}
+.pz:hover{background:#E3EEDD;color:var(--ink)}
+.pz.done{background:var(--green);color:#fff}
+.pz.done::after{content:"✓";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--sun);color:var(--ink);font:700 13px/22px 'Hanken Grotesk',sans-serif;text-align:center}
+.mapfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--quiet)}
+.strip{display:block;width:100%;height:auto;margin-top:18px}
+
+/* puzzle layout */
+.board{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.board.wide{grid-template-columns:300px minmax(0,1fr)}
+h1[tabindex="-1"]:focus{outline:none}
+.brief,.work{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.brief{display:flex;flex-direction:column;gap:12px}
+.brief h1{font-size:24px}
+.brief p{margin:0;color:var(--quiet);font-size:15px}
+.hint{background:#FFF8E1;border:1px solid #EBD89A;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.work{display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;flex-wrap:wrap}
+.feedback{margin:0;font-weight:600;font-size:15px;color:var(--quiet);flex:1 1 300px}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--bad)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* seed packet */
+.packet{margin-top:auto;border:2px solid #D9C7A3;border-radius:6px 6px 14px 14px;padding:12px 16px;background:#FBF1DC;display:flex;align-items:center;gap:14px}
+.packet small{display:block;font-size:12px;color:var(--quiet);font-weight:600;letter-spacing:.02em}
+.packet strong{display:block;font:700 34px/1.1 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif}
+
+/* number puzzles */
+.digits{display:flex;gap:12px}
+.digit{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--quiet)}
+.digit b{width:64px;height:64px;border-radius:10px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font:700 30px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+.expr{margin:0;font-size:18px}
+.answer{display:flex;gap:12px;align-items:center}
+.answer label{font-weight:500}
+.answer input{width:110px;height:44px;border:2px solid #B8C7B0;border-radius:10px;font-weight:600;font-size:18px;padding:0 12px}
+.bed{width:min(100%,440px);background:var(--soil);border-top:6px solid var(--grass);border-radius:10px;padding:8px 14px 6px;display:flex;flex-wrap:wrap;gap:2px 6px;justify-content:center;min-height:46px}
+.bed .more{color:#fff;font-size:13px;align-self:center}
+.bed .head{opacity:0;transition:opacity .4s}
+.won .bed .head{opacity:1}
+
+/* bits */
+.bits{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bit{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--quiet)}
+.bit button{width:48px;height:52px;border-radius:10px;border:2px solid var(--green);background:#fff;font:700 24px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--ink);cursor:pointer}
+.bit button[aria-pressed=true]{background:var(--green);color:#fff}
+.meter{margin:0;font-size:18px}
+.steps{margin:0;font-size:14px;color:var(--quiet);text-align:center}
+.pot .healthy{display:none}.won .pot .healthy{display:inline}.won .pot .wilted{display:none}
+
+/* circuits */
+.palette{display:flex;gap:10px;align-items:center;flex-wrap:wrap;align-self:stretch}
+.palette span{font-size:14px;color:var(--quiet)}
+.gate{min-height:44px;min-width:60px;padding:0 12px;border-radius:10px;border:2px solid var(--gate);background:var(--gate-bg);font:700 15px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--ink);cursor:grab}
+.gate[aria-pressed=true]{background:var(--gate);color:#fff}
+.circuit-wrap{align-self:stretch;overflow-x:auto}
+.circuit{position:relative;width:532px;margin:0 auto}
+.circuit svg{position:absolute;inset:0}
+.wire{fill:none;stroke-width:3;stroke:#B8C7B0}
+.wire.on{stroke:var(--water)}.wire.off{stroke:#7D8A7D}.wire.unk{stroke:#C9D3C4;stroke-dasharray:5 5}
+.node{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600;font-size:13px;text-align:center;line-height:1.15}
+.node.in{background:#E3EEDD;padding:0 12px;justify-content:space-between}
+.node.in i,.node.out i{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 5px;border-radius:6px;background:#fff}
+.node.out{background:var(--green);color:#fff}
+.node.out i{color:var(--ink)}
+.slot{border:2px dashed #B8C7B0;background:#fff;font:700 15px 'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color:var(--quiet);cursor:pointer}
+.slot.filled{border:2px solid var(--gate);background:var(--gate-bg);color:var(--ink)}
+.slot.drop{border-color:var(--water);background:#EAF4FC}
+.tt{border-collapse:collapse;font-size:14px;width:100%}
+.tt th,.tt td{border-bottom:1px solid #E3E8DF;padding:3px 4px;text-align:center}
+.tt th{font-size:12px;color:var(--quiet)}
+.tt tr.sel td{background:#EAF4FC}
+.tt tr.miss td{background:var(--bad-bg)}
+.tt td.no{color:var(--bad);font-weight:700}
+.tt button{border:0;background:none;color:var(--green);cursor:pointer;min-width:28px;min-height:28px;font-size:13px}
+.tthelp{margin:0;font-size:12px;color:var(--quiet)}
+.ttnote{background:#F4F7F1;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.ttnote strong{display:block;font-size:13px;margin-bottom:2px}
+.ttnote p{margin:4px 0 0;font-size:13px;color:var(--ink)}
+.tt td.is-t,.ttnote .is-t{color:#1F6B2E;font-weight:700}
+.tt td.is-f,.ttnote .is-f{color:#7A8579;font-weight:500}
+.tt td.need{background:#F7FAF5}
+.tt td.no{background:var(--bad-bg)}
+.tt td.no.is-t,.tt td.no.is-f{color:var(--bad)}
+
+/* scenes */
+.scene{display:block;width:100%;max-width:500px;height:auto;margin-top:auto}
+.fl-in{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.45);transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.won .fl-in,.bloom .fl-in{transform:scale(1)}
+.spray{opacity:0;transition:opacity .4s}
+.won .spray{opacity:1;animation:spray 1.2s linear infinite}
+@keyframes spray{to{stroke-dashoffset:-20}}
+.won .bed-dry{fill:var(--soil)}
+.dome{stroke-dasharray:5 5}
+.won .dome{stroke-dasharray:none;fill:rgba(91,168,224,.18);stroke:var(--water)}
+
+/* finish page */
+.finish{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:center}
+.finish h1{font-size:clamp(32px,5vw,46px);color:var(--green);margin-bottom:12px}
+.finish p{margin:0 0 12px;color:var(--quiet);font-size:17px}
+.finish ul{margin:0 0 20px;padding-left:20px;color:var(--ink)}
+.finish li{margin:4px 0}
+.finish .actions{flex-wrap:wrap}
+.bouquet{width:100%;height:auto}
+.petal{position:absolute;top:-20px;width:12px;height:8px;border-radius:50%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(720px) rotate(540deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  .petal{display:none}
+  .won .spray{animation:none}
+  .fl-in{transition:none}
+}
+@media (max-width:720px){
+  .board,.board.wide,.stages,.finish{grid-template-columns:minmax(0,1fr)}
+  .finish{padding:24px}
+  .finish .bouquet{max-width:280px;margin:0 auto;order:-1}
+  .brief .packet{margin-top:0}
+}
+
+/* shown only when the game is inside a post on adeleka.ca */
+.embedbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:960px;margin:0 auto;padding:12px 20px 0;font-size:14px;color:var(--quiet)}
