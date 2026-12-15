@@ -6,7 +6,6 @@ readtime: 2 min read
 dek: fun! final! project!
 photos:
   - src: /uploads/discrete-gardens.webp
-  - src: /uploads/index-dg.webp
     alt: home page for discrete gardens
 tint: peach
 art_flowers: flower-zinnia-coral
